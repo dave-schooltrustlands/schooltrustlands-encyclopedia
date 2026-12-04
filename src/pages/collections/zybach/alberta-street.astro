@@ -8,8 +8,8 @@ import ProvenanceBlock from '../../../components/zybach/ProvenanceBlock.astro';
 import AlbertaComparison from '../../../components/zybach/AlbertaComparison.astro';
 import readings from '../../../data/zybach/alberta_readings.json';
 const base = 'http://www.orww.org/Alberta_Street_Project/2015_Report/';
-const earlier = base + '10_References/Gardner_et_al_19920918.pdf';
-const later = base + '10_References/Davis_et_al_20151020.pdf';
+const earlier = 'https://schooltrusts.org/zybach/references/Gardner_et_al_19920918.pdf';
+const later = 'https://schooltrusts.org/zybach/references/Davis_et_al_20151020.pdf';
 // Audience: students, neighbors and researchers. Help them compare the two
 // public reports and form a source-supported question. No interview release.
 ---
@@ -26,7 +26,7 @@ const later = base + '10_References/Davis_et_al_20151020.pdf';
       <p class="lead">People, meeting places, businesses, trees, stories. Two teams of young Portland researchers studied the Alberta Street neighborhood twenty-three years apart. Their reports let you compare what they found, how they worked, and what they hoped would happen next.</p>
       <p>This guide takes you into the reports already published by Oregon Websites and Watersheds Project (ORWW). Start with one question below, then return with a detail from each study.</p>
       <a class="start-button" href="#compare">Compare the two surveys ↓</a>
-      <p class="opening-note">For a class, a neighborhood history project, or a first visit. The reports open on ORWW’s website; the Library supplies the guide and your comparison sheet.</p>
+      <p class="opening-note">For a class, a neighborhood history project, or a first visit. The reports open from the Library’s own copies, donated by Bob Zybach in December 2026; the Library supplies the guide and your comparison sheet.</p>
     </div>
     <aside class="years" aria-label="The two study years">
       <p><strong>1992</strong><span>A neighborhood inventory</span></p>
@@ -71,7 +71,7 @@ const later = base + '10_References/Davis_et_al_20151020.pdf';
   <section class="inventory-section" id="inventory" aria-labelledby="inventory-title">
     <h2 id="inventory-title">What is available, and where</h2>
     <dl class="availability">
-      <div><dt>Read now</dt><dd>The complete 1992 and 2015 reports at ORWW. This Library page offers reading paths and a comparison sheet; it does not republish either report.</dd></div>
+      <div><dt>Read now</dt><dd>The complete 1992 and 2015 reports, from the Library’s copies donated by Bob Zybach (<a href="/zybach/references/">all his reference works</a>). This page offers reading paths and a comparison sheet.</dd></div>
       <div><dt>Supporting files</dt><dd>The <a href={base + 'index.html'}>2015 project contents and bibliography</a> link to source folders as well as reports. Some links open directory listings of images and working material, rather than a readable chapter.</dd></div>
       <div><dt>Recordings</dt><dd>As of September 14, 2026, recordings have been identified in materials shared by Oregon State University. Copying and permissions review are in progress. The recordings are not available for playback here.</dd></div>
     </dl>
@@ -82,7 +82,7 @@ const later = base + '10_References/Davis_et_al_20151020.pdf';
     <ProvenanceBlock items={[
       { label: 'Source reports', value: 'Gardner and colleagues (1992); Davis and colleagues (2015). Original report pages and ORWW’s bibliography supply the credits and reading destinations.' },
       { label: 'Published originals', value: 'Alberta Street Project at ORWW', href: 'http://www.orww.org/Alberta_Street_Project/' },
-      { label: 'This guide', value: 'Original editorial navigation and reading questions prepared by America’s School Trust Library with Codex assistance, September 14, 2026. No report or interview is republished here.' },
+      { label: 'This guide', value: 'Original editorial navigation and reading questions prepared by America’s School Trust Library with Codex assistance, September 14, 2026. The two reports are Library copies donated by Bob Zybach, December 2026; no interview is republished here.' },
       { label: 'Rights', value: 'Source materials have their own authors and rights. See the collection’s item-specific statements.', href: '/collections/zybach/rights/' },
     ]} />
     <p class="see-also"><a href="/collections/zybach/">The collection</a> · <a href="/collections/zybach/start-here/">Find another starting point</a> · <a href="/collections/zybach/errata/#log">Corrections to this collection</a> · <a href={`/correct${Astro.url.pathname}`}>Submit a correction</a></p>

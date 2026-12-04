@@ -1,0 +1,117 @@
+---
+export const prerender = true;
+
+import RoomLayout from '../../../layouts/RoomLayout.astro';
+import ZybachNav from '../../../components/zybach/ZybachNav.astro';
+
+const R = '/zybach/references/';
+
+/* Twelve reference works Bob Zybach donated to the Library, December 2026.
+   Each title opens the Library's copy (R2 bucket astl-class-d-donated). */
+const WORKS: { before: string; title: string; file: string; after: string; italic?: boolean }[] = [
+  {
+    before: 'Gardner, Deborah, Andrew Clark, Delana Foster, Saretta Horn, Monica Owens, and Tyran Ward 1992.',
+    title: '1992 Alberta Street Cultural Resource Inventory with Recommendations',
+    file: 'Gardner_et_al_19920918.pdf',
+    after: 'Report submitted to Urban Forestry, Inc., Portland, Oregon, September 4.',
+  },
+  {
+    before: 'Zybach, Bob 1996.',
+    title: 'Historical Overview of Columbia Gorge Forestlands: Dynamics and Fragmentation, 1792-1996',
+    file: 'Zybach_1996.pdf',
+    after: 'NW Maps Co., Corvallis, Oregon, May: 67 pp.',
+  },
+  {
+    before: 'Zybach, Bob 1999.',
+    title: 'Using Oral Histories to Document Changing Forest Cover Patterns: Soap Creek Valley, Oregon, 1500-1999',
+    file: 'Zybach_MAIS_1999.pdf',
+    after: 'Master of Arts in Interdisciplinary Studies thesis, Oregon State University, Corvallis, Oregon, presented March 5: 321 pp.',
+  },
+  {
+    before: 'Zybach, Bob 2002.',
+    title: 'The Alseya Valley Prairie Complex, ca. 1850: Native Landscapes in Western GLO Surveys',
+    file: 'Zybach_20020000.pdf',
+    after: 'In Changing Landscapes: “Sustaining Traditions,” Proceedings of the 5th and 6th Annual Coquille Cultural Preservation Conferences. Coquille Indian Tribe, North Bend, Oregon: 161-188.',
+  },
+  {
+    before: 'Zybach, Bob 2002.',
+    title: 'Web bibliography of Henry P. Hansen’s published work',
+    file: 'Hansen_HP_Bibliography/index.html',
+    after: 'Web page.',
+    italic: false,
+  },
+  {
+    before: 'Zybach, Bob 2003.',
+    title: 'The Great Fires: Indian Burning and Catastrophic Forest Fire Patterns of the Oregon Coast Range, 1491-1951',
+    file: 'Zybach_2003_Great_Fires.pdf',
+    after: 'PhD dissertation in Environmental Sciences, Oregon State University, Corvallis, Oregon, presented July 8: 451 pp.',
+  },
+  {
+    before: 'Zybach, Bob 2008a.',
+    title: 'Gordon Meadows Restoration Plan',
+    file: 'Zybach_20080619.pdf',
+    after: 'Final Report prepared for David Lewis, Cultural Resources Department Manager, Confederated Tribes of Grand Ronde. Oregon Websites and Watersheds Project, Inc., June 19: 15 pp.',
+  },
+  {
+    before: 'Zybach, Bob 2008b.',
+    title: 'The Owl Ridge Trails Project: Location and Documentation of Primary Travel, Trade, and Resource Use Trails of the Santiam Molalla in the South Santiam River and Blue River, Oregon Headwaters, from 1750 to 1850',
+    file: 'Zybach_20080630.pdf',
+    after: 'Final Report prepared for David Lewis, Cultural Resources Director, and the Tribal Council of the Confederated Tribes of Grand Ronde. Oregon Websites and Watersheds Project, Inc., June 30: 86 pp.',
+  },
+  {
+    before: 'Zybach, Bob 2011.',
+    title: 'Tiller Pre-Contact Reference Condition Study: Final Report',
+    file: 'Zybach_20110214.pdf',
+    after: 'Prepared for Resource Management Services, Roseburg, Oregon. Oregon Websites and Watersheds Project, Inc., February 14: 159 pp. plus appendices.',
+  },
+  {
+    before: 'Zybach, Bob, and Don Ivy 2013a.',
+    title: 'Coquelle Trails: Early Historical Roads and Trails of Ancestral Coquille Indian Lands, 1826-1875. Volume I: Trail Maps, Research Methods & Historical Accounts',
+    file: 'Zybach-Ivy_2013_Volume_I.pdf',
+    after: 'Coquille Indian Tribe Cultural Geography Project. Oregon Websites and Watersheds Project, Inc., and Coquille Indian Tribe Historic Preservation Office — Cultural Resources Program, North Bend, Oregon, January 4: 1-91.',
+  },
+  {
+    before: 'Zybach, Bob, and Don Ivy 2013b.',
+    title: 'Coquelle Trails: Early Historical Roads and Trails of Ancestral Coquille Indian Lands, 1826-1875. Volume II: Journal Entries, Surveyor Notes, Indices & References',
+    file: 'Zybach-Ivy_2013_Volume_II.pdf',
+    after: 'Coquille Indian Tribe Cultural Geography Project. Oregon Websites and Watersheds Project, Inc., and Coquille Indian Tribe Historic Preservation Office — Cultural Resources Program, North Bend, Oregon, January 4: 92-202.',
+  },
+  {
+    before: 'Davis, Joshua, Olabode Arigbon, Dominic Williams, Malachi Mandley, and Cade May 2015.',
+    title: '2015 Alberta Street Cultural Resource Inventory with Recommendations',
+    file: 'Davis_et_al_20151020.pdf',
+    after: 'Report presented to Oregon Websites & Watersheds Project, Inc., et al., Portland, Oregon, October 20: 140 pp.',
+  },
+];
+---
+
+<RoomLayout
+  room="collections"
+  title="Bob Zybach’s reference works"
+  subtitle="Twelve works, one place to read them"
+  sourceId="zybach-references"
+  parents={[{ label: 'The Zybach Collection', href: '/collections/zybach/' }]}
+>
+  <span data-pagefind-meta="collection:zybach" hidden></span>
+  <ZybachNav current="finding-aid" />
+
+  <p class="refs-donation"><strong>Donated by Bob Zybach to America’s School Trust Library, December 2026.</strong></p>
+  <p class="refs-note">Each title opens the Library’s copy. The originals stay where Bob published them, on orww.org and nwmapsco.com.</p>
+
+  <ol class="refs-list">
+    {WORKS.map((w) => (
+      <li>
+        {w.before}{' '}
+        {w.italic === false ? <a href={R + w.file}>{w.title}</a> : <a href={R + w.file}><cite>{w.title}</cite></a>}. {w.after}
+      </li>
+    ))}
+  </ol>
+</RoomLayout>
+
+<style>
+  .refs-donation { margin: 1.5rem 0 0.5rem; font-size: 1.1rem; }
+  .refs-note { margin: 0 0 1.5rem; }
+  .refs-list { list-style: none; padding: 0; margin: 0 0 3rem; }
+  .refs-list li { padding-left: 2rem; text-indent: -2rem; margin: 0 0 1rem; line-height: 1.55; }
+  .refs-list a { text-decoration: underline; }
+</style>
