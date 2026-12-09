@@ -6,7 +6,7 @@ import ZybachNav from '../../../components/zybach/ZybachNav.astro';
 
 const R = '/zybach/references/';
 
-/* Twelve reference works Bob Zybach donated to the Library, December 2026.
+/* Reference works Bob Zybach donated to the Library, December 2026.
    Each title opens the Library's copy (R2 bucket astl-class-d-donated). */
 const WORKS: { before: string; title: string; file: string; after: string; italic?: boolean }[] = [
   {
@@ -14,6 +14,13 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
     title: '1992 Alberta Street Cultural Resource Inventory with Recommendations',
     file: 'Gardner_et_al_19920918.pdf',
     after: 'Report submitted to Urban Forestry, Inc., Portland, Oregon, September 4.',
+  },
+  {
+    before: 'Zybach, Bob, Mack Barrington, and Thomas Downey 1995.',
+    title: 'Converting Historical Information to GIS: Political Boundaries of the Douglas-Fir Region, 1788 to 1995',
+    file: 'Zybach_et_al_19950500.pdf',
+    after: 'Journal of Forestry 93(5), May: 15-20.',
+    italic: false,
   },
   {
     before: 'Zybach, Bob 1996.',
@@ -35,16 +42,22 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
   },
   {
     before: 'Zybach, Bob 2002.',
-    title: 'Web bibliography of Henry P. Hansen’s published work',
+    title: 'Hypertext Indices of the Published Writings of Henry Paul Hansen, from 1933 to 1967',
     file: 'Hansen_HP_Bibliography/index.html',
-    after: 'Web page.',
-    italic: false,
+    after: 'Internet Report prepared for George Taylor, Oregon State Climatologist, Oregon State University, Corvallis, Oregon. NW Maps Co., August 2.',
   },
   {
     before: 'Zybach, Bob 2003.',
     title: 'The Great Fires: Indian Burning and Catastrophic Forest Fire Patterns of the Oregon Coast Range, 1491-1951',
     file: 'Zybach_2003_Great_Fires.pdf',
     after: 'PhD dissertation in Environmental Sciences, Oregon State University, Corvallis, Oregon, presented July 8: 451 pp.',
+  },
+  {
+    before: 'Zybach, Bob 2006.',
+    title: 'Forests of the Pacific Northwest: Sustainable Use and Resiliency',
+    file: 'Zybach_2006_Consultant/index.html',
+    after: 'The Consultant, Association of Consulting Foresters of America, Inc., Alexandria, Virginia: 14-18 (page images).',
+    italic: false,
   },
   {
     before: 'Zybach, Bob 2008a.',
@@ -83,12 +96,46 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
     after: 'Report presented to Oregon Websites & Watersheds Project, Inc., et al., Portland, Oregon, October 20: 140 pp.',
   },
 ];
+
+/* Also from Bob's ORWW shelves, moved to the Library December 9, 2026. */
+const SHELF: { before: string; title: string; file: string; after: string; italic?: boolean }[] = [
+  {
+    before: 'Zybach, Bob 2017.',
+    title: 'Hypertext Indices of the Published Writings of Henry Paul Hansen, from 1933 to 1967 (ver. 2.0)',
+    file: 'Hansen_HP/index.html',
+    after: 'Internet Report prepared for Oregon Websites & Watersheds Project, Inc., Philomath, Oregon, March 13. Links to 42 PDFs: 40 of Henry P. Hansen’s papers, 1938-1969, his annotated list of publications, and his unpublished speech “Society, Science, and Education.”',
+  },
+  {
+    before: 'PEAS 1997a.',
+    title: 'The PEAS Pilot, Volume 1, Issue 1',
+    file: 'PEAS_Pilot_1_19970131.pdf',
+    after: 'Newsletter, January 31.',
+  },
+  {
+    before: 'PEAS 1997b.',
+    title: 'The PEAS Pilot, Volume 1, Issue 2',
+    file: 'PEAS_Pilot_2_19970315.pdf',
+    after: 'Newsletter, March 15.',
+  },
+  {
+    before: 'PEAS 1997c.',
+    title: 'The PEAS Pilot, Volume 1, Issue 3',
+    file: 'PEAS_Pilot_3_19970606.pdf',
+    after: 'Newsletter, June 6.',
+  },
+  {
+    before: 'Phillips, Jerry 1998.',
+    title: 'Ham and Cheese Sandwiches: A Forester’s History of Oregon’s First State Forest, “The Elliott” (1912-1996)',
+    file: 'Phillips_1998-201.pdf',
+    after: 'Coos Bay, Oregon: Jerry Phillips; printed by Butler’s Pronto Print; first printing 1997, second printing 1998.',
+  },
+];
 ---
 
 <RoomLayout
   room="collections"
   title="Bob Zybach’s reference works"
-  subtitle="Twelve works, one place to read them"
+  subtitle="Bob’s works and the shelf behind them, in one place"
   sourceId="zybach-references"
   parents={[{ label: 'The Zybach Collection', href: '/collections/zybach/' }]}
 >
@@ -106,6 +153,16 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
       </li>
     ))}
   </ol>
+
+  <h2 class="refs-shelf">Also from Bob’s ORWW shelves</h2>
+  <ol class="refs-list">
+    {SHELF.map((w) => (
+      <li>
+        {w.before}{' '}
+        {w.italic === false ? <a href={R + w.file}>{w.title}</a> : <a href={R + w.file}><cite>{w.title}</cite></a>}. {w.after}
+      </li>
+    ))}
+  </ol>
 </RoomLayout>
 
 <style>
@@ -114,4 +171,5 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
   .refs-list { list-style: none; padding: 0; margin: 0 0 3rem; }
   .refs-list li { padding-left: 2rem; text-indent: -2rem; margin: 0 0 1rem; line-height: 1.55; }
   .refs-list a { text-decoration: underline; }
+  .refs-shelf { margin: 2rem 0 1rem; }
 </style>
