@@ -83,6 +83,102 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
     after: 'Report presented to Oregon Websites & Watersheds Project, Inc., et al., Portland, Oregon, October 20: 140 pp.',
   },
 ];
+/* Metsker's county atlases, from Oregon State University Libraries, Special Collections
+   and Archives Research Center (collection MAPS Metsker). Bob asked on December 4, 2026
+   that they be hosted in the Library and credited to OSU Special Collections; Dave approved
+   publication the same day. Kept in R2 under zybach/references/metsker/. */
+const METSKER: { before: string; title: string; file: string; after: string }[] = [
+  {
+    before: 'Metsker Map Company 1929.',
+    title: 'Benton County, Oregon',
+    file: 'metsker/Metsker_Benton_1929.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 26 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1938.',
+    title: 'Benton County, Oregon',
+    file: 'metsker/Metsker_Benton_1938.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 26 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1962.',
+    title: 'Benton County, Oregon',
+    file: 'metsker/Metsker_Benton_1962.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 29 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1979.',
+    title: 'Benton County, Oregon',
+    file: 'metsker/Metsker_Benton_1979.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 29 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1941.',
+    title: 'Coos County, Oregon',
+    file: 'metsker/Metsker_Coos_1941.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 56 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1958.',
+    title: 'Coos County, Oregon',
+    file: 'metsker/Metsker_Coos_1958.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 57 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1975.',
+    title: 'Coos County, Oregon',
+    file: 'metsker/Metsker_Coos_1975.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 57 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1941.',
+    title: 'Douglas County, Oregon',
+    file: 'metsker/Metsker_Douglas_1941.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 141 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1954.',
+    title: 'Douglas County, Oregon',
+    file: 'metsker/Metsker_Douglas_1954.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 141 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1967.',
+    title: 'Douglas County, Oregon',
+    file: 'metsker/Metsker_Douglas_1967.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 141 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1936.',
+    title: 'Klamath County, Oregon',
+    file: 'metsker/Metsker_Klamath_1936.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 165 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1961.',
+    title: 'Klamath County, Oregon',
+    file: 'metsker/Metsker_Klamath_1961.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 172 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1941.',
+    title: 'Lane County, Oregon',
+    file: 'metsker/Metsker_Lane_1941.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 133 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1954.',
+    title: 'Lane County, Oregon',
+    file: 'metsker/Metsker_Lane_1954.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 136 pp.",
+  },
+  {
+    before: 'Metsker Map Company 1968.',
+    title: 'Lane County, Oregon',
+    file: 'metsker/Metsker_Lane_1968.pdf',
+    after: "In Metsker’s Atlases of Oregon Counties, 1929-1988. Oregon State University Libraries, Special Collections and Archives Research Center, collection MAPS Metsker: 148 pp.",
+  },
+];
 ---
 
 <RoomLayout
@@ -106,6 +202,17 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
       </li>
     ))}
   </ol>
+
+  <h2 class="refs-shelf" id="metsker-atlases">Metsker’s atlases of Oregon counties</h2>
+  <p class="refs-note">Fifteen county atlases from the Metsker collection at Oregon State University Libraries. Source: Oregon State University Libraries, Special Collections and Archives Research Center (OSU Special Collections). Collection MAPS Metsker.</p>
+  <ol class="refs-list">
+    {METSKER.map((w) => (
+      <li>
+        {w.before}{' '}
+        <a href={R + w.file}><cite>{w.title}</cite></a>. {w.after}
+      </li>
+    ))}
+  </ol>
 </RoomLayout>
 
 <style>
@@ -114,4 +221,5 @@ const WORKS: { before: string; title: string; file: string; after: string; itali
   .refs-list { list-style: none; padding: 0; margin: 0 0 3rem; }
   .refs-list li { padding-left: 2rem; text-indent: -2rem; margin: 0 0 1rem; line-height: 1.55; }
   .refs-list a { text-decoration: underline; }
+  .refs-shelf { margin: 2rem 0 1rem; }
 </style>
